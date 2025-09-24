@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - متجر المغرب للجملة</title>
+    <meta name="description" content="إتمام الطلب والدفع الآمن في متجر المغرب للجملة">
+    
+    <!-- Tailwind CSS with RTL Support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F766E',
+                        secondary: '#F59E0B',
+                        light: '#FFFFFF',
+                        dark: '#0F172A',
+                        danger: '#DC2626',
+                        success: '#10B981',
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'Tajawal', 'sans-serif'],
+                        'latin': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Stripe.js for payment processing -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        
+        .checkout-step {
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-step.active {
+            background: #0F766E;
+            color: white;
+        }
+        
+        .checkout-step.completed {
+            background: #10B981;
+            color: white;
+        }
+        
+        .payment-method {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .payment-method:hover {
+            border-color: #0F766E;
+            background: rgba(15, 118, 110, 0.05);
+        }
+        
+        .payment-method.selected {
+            border-color: #0F766E;
+            background: rgba(15, 118, 110, 0.1);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .form-input:focus {
+            border-color: #0F766E;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #DC2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+        
+        .order-summary {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0F766E;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .security-badge {
+            background: linear-gradient(135deg, #0F766E, #14B8A6);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Payment form styles */
+        .StripeElement {
+            background-color: white;
+            height: 40px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 2px solid #e5e7eb;
+            box-shadow: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .StripeElement--focus {
+            border-color: #0F766E;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+        
+        .StripeElement--invalid {
+            border-color: #DC2626;
+        }
+        
+        .min-order-warning {
+            background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-dark font-arabic">
+    <!-- Header (Simplified) -->
+    <header class="bg-light shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <a href="index.html" class="flex items-center">
+                    <div class="bg-primary text-light rounded-lg p-3 mr-3 rtl:mr-0 rtl:ml-3">
+                        <i class="fas fa-store text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">متجر المغرب للجملة</h1>
+                        <p class="text-sm text-gray-600">Morocco Wholesale Store</p>
+                    </div>
+                </a>
+
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <div class="security-badge text-light px-4 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-shield-alt mr-2 rtl:mr-0 rtl:ml-2"></i>
+                        <span class="text-content-ar">دفع آمن</span>
+                        <span class="text-content-en hidden">Secure Payment</span>
+                        <span class="text-content-fr hidden">Paiement Sécurisé</span>
+                    </div>
+                    <select id="languageSelect" class="border border-gray-300 rounded px-3 py-1 text-sm">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Steps -->
+    <div class="bg-light border-b">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-center space-x-8 rtl:space-x-reverse">
+                <div class="checkout-step completed flex items-center px-4 py-2 rounded-lg">
+                    <div class="w-8 h-8 rounded-full bg-success text-light flex items-center justify-center mr-3 rtl:mr-0 rtl:ml-3">
+                        <i class="fas fa-check text-sm"></i>
+                    </div>
+                    <span class="font-medium">
+                        <span class="text-content-ar">السلة</span>
+                        <span class="text-content-en hidden">Cart</span>
+                        <span class="text-content-fr hidden">Panier</span>
+                    </span>
+                </div>
+                
+                <div class="w-12 h-0.5 bg-gray-300"></div>
+                
+                <div class="checkout-step active flex items-center px-4 py-2 rounded-lg">
+                    <div class="w-8 h-8 rounded-full bg-primary text-light flex items-center justify-center mr-3 rtl:mr-0 rtl:ml-3">
+                        <span class="text-sm font-bold">2</span>
+                    </div>
+                    <span class="font-medium">
+                        <span class="text-content-ar">الدفع</span>
+                        <span class="text-content-en hidden">Payment</span>
+                        <span class="text-content-fr hidden">Paiement</span>
+                    </span>
+                </div>
+                
+                <div class="w-12 h-0.5 bg-gray-300"></div>
+                
+                <div class="checkout-step flex items-center px-4 py-2 rounded-lg">
+                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center mr-3 rtl:mr-0 rtl:ml-3">
+                        <span class="text-sm font-bold">3</span>
+                    </div>
+                    <span class="font-medium text-gray-600">
+                        <span class="text-content-ar">التأكيد</span>
+                        <span class="text-content-en hidden">Confirmation</span>
+                        <span class="text-content-fr hidden">Confirmation</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Checkout Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Checkout Form -->
+            <div class="lg:col-span-2">
+                <!-- Minimum Order Warning (if applicable) -->
+                <div id="minOrderWarning" class="min-order-warning rounded-lg p-4 mb-6 hidden">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-secondary text-xl mr-3 rtl:mr-0 rtl:ml-3"></i>
+                        <div>
+                            <h3 class="font-bold text-dark mb-1">
+                                <span class="text-content-ar">تنبيه: الحد الأدنى للطلب</span>
+                                <span class="text-content-en hidden">Warning: Minimum Order</span>
+                                <span class="text-content-fr hidden">Attention: Commande Minimum</span>
+                            </h3>
+                            <p class="text-dark" id="minOrderMessage">
+                                <span class="text-content-ar">الحد الأدنى للطلب بالجملة هو <strong>300 درهم</strong>. المجموع الحالي أقل من الحد المطلوب.</span>
+                                <span class="text-content-en hidden">Minimum wholesale order is <strong>300 MAD</strong>. Current total is below the required minimum.</span>
+                                <span class="text-content-fr hidden">Commande minimale en gros est <strong>300 MAD</strong>. Le total actuel est inférieur au minimum requis.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Information -->
+                <div class="bg-light rounded-xl card-shadow p-6 mb-6 animate-fade-in">
+                    <h2 class="text-xl font-bold text-dark mb-6">
+                        <i class="fas fa-user mr-3 rtl:mr-0 rtl:ml-3 text-primary"></i>
+                        <span class="text-content-ar">معلومات الفوترة</span>
+                        <span class="text-content-en hidden">Billing Information</span>
+                        <span class="text-content-fr hidden">Informations de Facturation</span>
+                    </h2>
+
+                    <form id="checkoutForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <span class="text-content-ar">الاسم الأول *</span>
+                                    <span class="text-content-en hidden">First Name *</span>
+                                    <span class="text-content-fr hidden">Prénom *</span>
+                                </label>
+                                <input type="text" id="firstName" name="firstName" required
+                                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <span class="text-content-ar">اسم العائلة *</span>
+                                    <span class="text-content-en hidden">Last Name *</span>
+                                    <span class="text-content-fr hidden">Nom de Famille *</span>
+                                </label>
+                                <input type="text" id="lastName" name="lastName" required
+                                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <span class="text-content-ar">البريد الإلكتروني *</span>
+                                <span class="text-content-en hidden">Email Address *</span>
+                                <span class="text-content-fr hidden">Adresse Email *</span>
+                            </label>
+                            <input type="email" id="email" name="email" required
+                                   class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <span class="text-content-ar">رقم الهاتف *</span>
+                                <span class="text-content-en hidden">Phone Number *</span>
+                                <span class="text-content-fr hidden">Numéro de Téléphone *</span>
+                            </label>
+                            <input type="tel" id="phone" name="phone" required
+                                   class="form-input w-full px-4 py-3 rounded-lg focus:outline-none"
+                                   placeholder="+212 6XX-XXXXXX">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <span class="text-content-ar">العنوان *</span>
+                                <span class="text-content-en hidden">Address *</span>
+                                <span class="text-content-fr hidden">Adresse *</span>
+                            </label>
+                            <textarea id="address" name="address" required rows="3"
+                                      class="form-input w-full px-4 py-3 rounded-lg focus:outline-none"
+                                      placeholder="العنوان الكامل"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <span class="text-content-ar">المدينة *</span>
+                                    <span class="text-content-en hidden">City *</span>
+                                    <span class="text-content-fr hidden">Ville *</span>
+                                </label>
+                                <select id="city" name="city" required class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                                    <option value="">اختر المدينة</option>
+                                    <option value="casablanca">الدار البيضاء</option>
+                                    <option value="rabat">الرباط</option>
+                                    <option value="fez">فاس</option>
+                                    <option value="marrakech">مراكش</option>
+                                    <option value="tangier">طنجة</option>
+                                    <option value="agadir">أكادير</option>
+                                    <option value="oujda">وجدة</option>
+                                    <option value="kenitra">القنيطرة</option>
+                                    <option value="tetouan">تطوان</option>
+                                    <option value="safi">آسفي</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <span class="text-content-ar">الرمز البريدي</span>
+                                    <span class="text-content-en hidden">Postal Code</span>
+                                    <span class="text-content-fr hidden">Code Postal</span>
+                                </label>
+                                <input type="text" id="postalCode" name="postalCode"
+                                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="bg-light rounded-xl card-shadow p-6 animate-fade-in">
+                    <h2 class="text-xl font-bold text-dark mb-6">
+                        <i class="fas fa-credit-card mr-3 rtl:mr-0 rtl:ml-3 text-primary"></i>
+                        <span class="text-content-ar">طريقة الدفع</span>
+                        <span class="text-content-en hidden">Payment Method</span>
+                        <span class="text-content-fr hidden">Méthode de Paiement</span>
+                    </h2>
+
+                    <div class="space-y-4">
+                        <!-- Credit Card Payment -->
+                        <div class="payment-method rounded-lg p-4" onclick="selectPaymentMethod('card')">
+                            <div class="flex items-center">
+                                <input type="radio" id="paymentCard" name="paymentMethod" value="card" class="mr-4 rtl:mr-0 rtl:ml-4">
+                                <div class="flex-1 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-credit-card text-xl text-primary mr-3 rtl:mr-0 rtl:ml-3"></i>
+                                        <div>
+                                            <h3 class="font-medium text-dark">
+                                                <span class="text-content-ar">بطاقة ائتمان / خصم</span>
+                                                <span class="text-content-en hidden">Credit / Debit Card</span>
+                                                <span class="text-content-fr hidden">Carte de Crédit / Débit</span>
+                                            </h3>
+                                            <p class="text-sm text-gray-600">
+                                                <span class="text-content-ar">دفع آمن بالبطاقة</span>
+                                                <span class="text-content-en hidden">Secure card payment</span>
+                                                <span class="text-content-fr hidden">Paiement sécurisé par carte</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                                        <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/flags/4x3/us.svg" alt="Visa" class="w-8 h-6">
+                                        <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/flags/4x3/us.svg" alt="Mastercard" class="w-8 h-6">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Form (Hidden initially) -->
+                        <div id="cardForm" class="hidden bg-gray-50 rounded-lg p-4 mt-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                                        <span class="text-content-ar">معلومات البطاقة</span>
+                                        <span class="text-content-en hidden">Card Information</span>
+                                        <span class="text-content-fr hidden">Informations de Carte</span>
+                                    </label>
+                                    <div id="card-element" class="StripeElement">
+                                        <!-- Stripe Elements will create form elements here -->
+                                    </div>
+                                    <div id="card-errors" class="text-danger text-sm mt-2 hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PayPal Payment -->
+                        <div class="payment-method rounded-lg p-4" onclick="selectPaymentMethod('paypal')">
+                            <div class="flex items-center">
+                                <input type="radio" id="paymentPaypal" name="paymentMethod" value="paypal" class="mr-4 rtl:mr-0 rtl:ml-4">
+                                <div class="flex-1 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-paypal text-xl text-blue-600 mr-3 rtl:mr-0 rtl:ml-3"></i>
+                                        <div>
+                                            <h3 class="font-medium text-dark">PayPal</h3>
+                                            <p class="text-sm text-gray-600">
+                                                <span class="text-content-ar">دفع آمن عبر PayPal</span>
+                                                <span class="text-content-en hidden">Secure payment via PayPal</span>
+                                                <span class="text-content-fr hidden">Paiement sécurisé via PayPal</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cash on Delivery -->
+                        <div class="payment-method rounded-lg p-4" onclick="selectPaymentMethod('cod')">
+                            <div class="flex items-center">
+                                <input type="radio" id="paymentCOD" name="paymentMethod" value="cod" class="mr-4 rtl:mr-0 rtl:ml-4">
+                                <div class="flex-1 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-money-bill-wave text-xl text-success mr-3 rtl:mr-0 rtl:ml-3"></i>
+                                        <div>
+                                            <h3 class="font-medium text-dark">
+                                                <span class="text-content-ar">الدفع عند التسليم</span>
+                                                <span class="text-content-en hidden">Cash on Delivery</span>
+                                                <span class="text-content-fr hidden">Paiement à la Livraison</span>
+                                            </h3>
+                                            <p class="text-sm text-gray-600">
+                                                <span class="text-content-ar">ادفع عند استلام الطلب</span>
+                                                <span class="text-content-en hidden">Pay when you receive the order</span>
+                                                <span class="text-content-fr hidden">Payez à la réception de la commande</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-success bg-opacity-20 text-success px-3 py-1 rounded-full text-xs font-medium">
+                                        <span class="text-content-ar">متاح</span>
+                                        <span class="text-content-en hidden">Available</span>
+                                        <span class="text-content-fr hidden">Disponible</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Notes -->
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            <span class="text-content-ar">ملاحظات على الطلب (اختياري)</span>
+                            <span class="text-content-en hidden">Order Notes (Optional)</span>
+                            <span class="text-content-fr hidden">Notes de Commande (Optionnel)</span>
+                        </label>
+                        <textarea id="orderNotes" rows="3"
+                                  class="form-input w-full px-4 py-3 rounded-lg focus:outline-none"
+                                  placeholder="أي ملاحظات خاصة بطلبك..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-light rounded-xl card-shadow p-6 order-summary animate-fade-in sticky top-4">
+                    <h2 class="text-xl font-bold text-dark mb-6">
+                        <i class="fas fa-shopping-bag mr-3 rtl:mr-0 rtl:ml-3 text-primary"></i>
+                        <span class="text-content-ar">ملخص الطلب</span>
+                        <span class="text-content-en hidden">Order Summary</span>
+                        <span class="text-content-fr hidden">Résumé de Commande</span>
+                    </h2>
+
+                    <!-- Cart Items -->
+                    <div id="checkoutCartItems" class="space-y-4 mb-6">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+
+                    <!-- Pricing Breakdown -->
+                    <div class="border-t border-gray-200 pt-6 space-y-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>
+                                <span class="text-content-ar">المجموع الفرعي</span>
+                                <span class="text-content-en hidden">Subtotal</span>
+                                <span class="text-content-fr hidden">Sous-total</span>
+                            </span>
+                            <span id="subtotalAmount">0 MAD</span>
+                        </div>
+
+                        <div class="flex justify-between text-gray-600">
+                            <span>
+                                <span class="text-content-ar">الشحن</span>
+                                <span class="text-content-en hidden">Shipping</span>
+                                <span class="text-content-fr hidden">Livraison</span>
+                            </span>
+                            <span id="shippingAmount">30 MAD</span>
+                        </div>
+
+                        <div class="flex justify-between text-gray-600">
+                            <span>
+                                <span class="text-content-ar">الضريبة</span>
+                                <span class="text-content-en hidden">Tax</span>
+                                <span class="text-content-fr hidden">Taxe</span>
+                            </span>
+                            <span id="taxAmount">0 MAD</span>
+                        </div>
+
+                        <div id="discountRow" class="flex justify-between text-success hidden">
+                            <span>
+                                <span class="text-content-ar">الخصم</span>
+                                <span class="text-content-en hidden">Discount</span>
+                                <span class="text-content-fr hidden">Remise</span>
+                            </span>
+                            <span id="discountAmount">-0 MAD</span>
+                        </div>
+
+                        <div class="border-t border-gray-300 pt-4">
+                            <div class="flex justify-between text-lg font-bold text-dark">
+                                <span>
+                                    <span class="text-content-ar">الإجمالي</span>
+                                    <span class="text-content-en hidden">Total</span>
+                                    <span class="text-content-fr hidden">Total</span>
+                                </span>
+                                <span id="totalAmount">0 MAD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <button id="placeOrderBtn" class="w-full bg-primary text-light py-4 px-6 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-colors mt-6 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="placeOrderText">
+                            <span class="text-content-ar">تأكيد الطلب</span>
+                            <span class="text-content-en hidden">Place Order</span>
+                            <span class="text-content-fr hidden">Passer Commande</span>
+                        </span>
+                        <div id="placeOrderLoading" class="hidden flex items-center justify-center">
+                            <div class="loading-spinner mr-3 rtl:mr-0 rtl:ml-3"></div>
+                            <span class="text-content-ar">جاري المعالجة...</span>
+                            <span class="text-content-en hidden">Processing...</span>
+                            <span class="text-content-fr hidden">Traitement...</span>
+                        </div>
+                    </button>
+
+                    <!-- Security Notice -->
+                    <div class="mt-4 text-center">
+                        <div class="flex items-center justify-center text-sm text-gray-600">
+                            <i class="fas fa-lock mr-2 rtl:mr-0 rtl:ml-2 text-success"></i>
+                            <span class="text-content-ar">معاملة آمنة ومشفرة</span>
+                            <span class="text-content-en hidden">Secure & encrypted transaction</span>
+                            <span class="text-content-fr hidden">Transaction sécurisée et cryptée</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

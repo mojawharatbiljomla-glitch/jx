@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتالوج المنتجات - متجر المغرب للجملة</title>
+    <meta name="description" content="تصفح كتالوجنا الشامل للمنتجات عالية الجودة بأسعار الجملة في المغرب">
+    
+    <!-- Tailwind CSS with RTL Support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F766E',
+                        secondary: '#F59E0B',
+                        light: '#FFFFFF',
+                        dark: '#0F172A',
+                        danger: '#DC2626',
+                        success: '#10B981',
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'Tajawal', 'sans-serif'],
+                        'latin': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .animate-fade-in { animation: fadeIn 0.6s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .filter-active {
+            background: #0F766E !important;
+            color: white !important;
+        }
+        
+        .price-range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            outline: none;
+        }
+        
+        .price-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #0F766E;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .loading-skeleton {
+            animation: skeleton-loading 1.2s infinite;
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-dark font-arabic">
+    <!-- Header (Same as main page) -->
+    <div class="bg-dark text-light py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+            <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                <span><i class="fas fa-phone"></i> +212 5XX-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@morocco-wholesale.com</span>
+            </div>
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <select id="languageSelect" class="bg-transparent text-light border border-gray-600 rounded px-2 py-1">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+                <span class="border-r border-gray-600 pr-3 rtl:border-r-0 rtl:border-l rtl:pr-0 rtl:pl-3">
+                    <i class="fas fa-coins text-secondary"></i> درهم مغربي (MAD)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-light shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="bg-primary text-light rounded-lg p-3 mr-3 rtl:mr-0 rtl:ml-3">
+                            <i class="fas fa-store text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-primary">متجر المغرب للجملة</h1>
+                            <p class="text-sm text-gray-600">Morocco Wholesale Store</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
+                    <a href="index.html" class="text-dark hover:text-primary transition-colors font-medium">الرئيسية</a>
+                    <a href="products.html" class="text-primary font-medium">المنتجات</a>
+                    <a href="categories.html" class="text-dark hover:text-primary transition-colors font-medium">الفئات</a>
+                    <a href="contact.html" class="text-dark hover:text-primary transition-colors font-medium">اتصل بنا</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <!-- Search -->
+                    <div class="hidden md:block">
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="ابحث عن المنتجات..." 
+                                   class="border border-gray-300 rounded-lg px-4 py-2 pr-10 rtl:pr-4 rtl:pl-10 focus:outline-none focus:border-primary w-64">
+                            <i class="fas fa-search absolute right-3 rtl:right-auto rtl:left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <button id="cartBtn" class="relative bg-primary text-light px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="mr-2 rtl:mr-0 rtl:ml-2">السلة</span>
+                        <span id="cartCount" class="absolute -top-2 -right-2 rtl:right-auto rtl:-left-2 bg-danger text-light text-xs rounded-full w-6 h-6 flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <button id="loginBtn" class="text-dark hover:text-primary transition-colors">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <button class="md:hidden text-dark hover:text-primary" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light border-b">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="text-sm">
+                <ol class="flex items-center space-x-2 rtl:space-x-reverse">
+                    <li><a href="index.html" class="text-primary hover:text-opacity-80">الرئيسية</a></li>
+                    <li><i class="fas fa-chevron-left rtl:fas fa-chevron-right text-gray-400 text-xs"></i></li>
+                    <li class="text-gray-600">المنتجات</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-4 gap-8">
+            <!-- Filters Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-light rounded-xl card-shadow p-6 sticky top-24">
+                    <h3 class="text-xl font-bold text-dark mb-6">
+                        <span class="text-content-ar">تصفية المنتجات</span>
+                        <span class="text-content-en hidden">Filter Products</span>
+                        <span class="text-content-fr hidden">Filtrer les Produits</span>
+                    </h3>
+
+                    <!-- Categories Filter -->
+                    <div class="mb-6">
+                        <h4 class="font-medium text-dark mb-3">
+                            <span class="text-content-ar">الفئات</span>
+                            <span class="text-content-en hidden">Categories</span>
+                            <span class="text-content-fr hidden">Catégories</span>
+                        </h4>
+                        <div id="categoriesFilter" class="space-y-2">
+                            <!-- Categories will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="mb-6">
+                        <h4 class="font-medium text-dark mb-3">
+                            <span class="text-content-ar">نطاق السعر (MAD)</span>
+                            <span class="text-content-en hidden">Price Range (MAD)</span>
+                            <span class="text-content-fr hidden">Gamme de Prix (MAD)</span>
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="minPrice" placeholder="0" class="w-20 px-2 py-1 border rounded text-sm">
+                                <span>-</span>
+                                <input type="number" id="maxPrice" placeholder="10000" class="w-20 px-2 py-1 border rounded text-sm">
+                            </div>
+                            <input type="range" id="priceRange" min="0" max="10000" step="50" 
+                                   class="w-full price-range-slider">
+                        </div>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="mb-6">
+                        <h4 class="font-medium text-dark mb-3">
+                            <span class="text-content-ar">العلامات التجارية</span>
+                            <span class="text-content-en hidden">Brands</span>
+                            <span class="text-content-fr hidden">Marques</span>
+                        </h4>
+                        <div id="brandsFilter" class="space-y-2">
+                            <!-- Brands will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Availability Filter -->
+                    <div class="mb-6">
+                        <h4 class="font-medium text-dark mb-3">
+                            <span class="text-content-ar">التوفر</span>
+                            <span class="text-content-en hidden">Availability</span>
+                            <span class="text-content-fr hidden">Disponibilité</span>
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" id="inStock" class="mr-2 rtl:mr-0 rtl:ml-2">
+                                <span class="text-content-ar">متوفر في المخزون</span>
+                                <span class="text-content-en hidden">In Stock</span>
+                                <span class="text-content-fr hidden">En Stock</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="featured" class="mr-2 rtl:mr-0 rtl:ml-2">
+                                <span class="text-content-ar">منتجات مميزة</span>
+                                <span class="text-content-en hidden">Featured</span>
+                                <span class="text-content-fr hidden">En Vedette</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Clear Filters Button -->
+                    <button id="clearFilters" class="w-full bg-gray-200 text-dark py-2 rounded-lg hover:bg-gray-300 transition-colors">
+                        <span class="text-content-ar">مسح الفلاتر</span>
+                        <span class="text-content-en hidden">Clear Filters</span>
+                        <span class="text-content-fr hidden">Effacer les Filtres</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="lg:col-span-3">
+                <!-- Products Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-dark mb-2">
+                            <span class="text-content-ar">جميع المنتجات</span>
+                            <span class="text-content-en hidden">All Products</span>
+                            <span class="text-content-fr hidden">Tous les Produits</span>
+                        </h2>
+                        <p class="text-gray-600" id="productsCount">
+                            <span class="text-content-ar">جاري التحميل...</span>
+                            <span class="text-content-en hidden">Loading...</span>
+                            <span class="text-content-fr hidden">Chargement...</span>
+                        </p>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <div class="flex items-center gap-4">
+                        <label class="text-sm text-gray-600">
+                            <span class="text-content-ar">ترتيب حسب:</span>
+                            <span class="text-content-en hidden">Sort by:</span>
+                            <span class="text-content-fr hidden">Trier par:</span>
+                        </label>
+                        <select id="sortSelect" class="border border-gray-300 rounded px-3 py-1 text-sm">
+                            <option value="name">
+                                <span class="text-content-ar">الاسم</span>
+                                <span class="text-content-en hidden">Name</span>
+                                <span class="text-content-fr hidden">Nom</span>
+                            </option>
+                            <option value="price_asc">
+                                <span class="text-content-ar">السعر (من الأقل إلى الأكثر)</span>
+                                <span class="text-content-en hidden">Price (Low to High)</span>
+                                <span class="text-content-fr hidden">Prix (Croissant)</span>
+                            </option>
+                            <option value="price_desc">
+                                <span class="text-content-ar">السعر (من الأكثر إلى الأقل)</span>
+                                <span class="text-content-en hidden">Price (High to Low)</span>
+                                <span class="text-content-fr hidden">Prix (Décroissant)</span>
+                            </option>
+                            <option value="newest">
+                                <span class="text-content-ar">الأحدث</span>
+                                <span class="text-content-en hidden">Newest</span>
+                                <span class="text-content-fr hidden">Plus Récent</span>
+                            </option>
+                        </select>
+
+                        <!-- Grid/List View Toggle -->
+                        <div class="flex border border-gray-300 rounded">
+                            <button id="gridViewBtn" class="px-3 py-1 bg-primary text-light rounded-r rtl:rounded-r-none rtl:rounded-l">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="listViewBtn" class="px-3 py-1 text-gray-600 hover:bg-gray-100 rounded-l rtl:rounded-l-none rtl:rounded-r">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Skeletons -->
+                <div id="loadingSkeletons" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Skeleton cards will be generated by JavaScript -->
+                </div>
+
+                <!-- Products Grid -->
+                <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="flex justify-center items-center space-x-2 rtl:space-x-reverse">
+                    <!-- Pagination will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal (Same as main page) -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-light rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-dark">
+                            <span class="text-content-ar">سلة التسوق</span>
+                            <span class="text-content-en hidden">Shopping Cart</span>
+                            <span class="text-content-fr hidden">Panier</span>
+                        </h3>
+                        <button id="closeCartModal" class="text-gray-500 hover:text-dark">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="cartContent" class="p-6">
+                    <!-- Cart content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

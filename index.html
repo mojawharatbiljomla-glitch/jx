@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر المغرب للجملة - Morocco Wholesale Store</title>
+    <meta name="description" content="متجر إلكتروني مخصص لبيع المنتجات بالجملة في المغرب. أفضل الأسعار والجودة العالية مع الحد الأدنى للطلب 300 درهم.">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#0F766E">
+    <meta name="msapplication-TileColor" content="#0F766E">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/180x180?text=MW">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://via.placeholder.com/32x32?text=MW">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://via.placeholder.com/16x16?text=MW">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://morocco-wholesale.com/">
+    <meta property="og:title" content="متجر المغرب للجملة - Morocco Wholesale Store">
+    <meta property="og:description" content="متجر إلكتروني مخصص لبيع المنتجات بالجملة في المغرب. أفضل الأسعار والجودة العالية.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630?text=Morocco+Wholesale+Store">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://morocco-wholesale.com/">
+    <meta property="twitter:title" content="متجر المغرب للجملة - Morocco Wholesale Store">
+    <meta property="twitter:description" content="متجر إلكتروني مخصص لبيع المنتجات بالجملة في المغرب. أفضل الأسعار والجودة العالية.">
+    <meta property="twitter:image" content="https://via.placeholder.com/1200x630?text=Morocco+Wholesale+Store">
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="author" content="Morocco Wholesale Store">
+    <meta name="keywords" content="جملة, مغرب, تسوق, منتجات, أسعار, wholesale, morocco, shopping, products, prices">
+    <link rel="canonical" href="https://morocco-wholesale.com/">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "متجر المغرب للجملة",
+      "alternateName": "Morocco Wholesale Store",
+      "url": "https://morocco-wholesale.com",
+      "logo": "https://via.placeholder.com/200x200?text=MW",
+      "description": "متجر إلكتروني متخصص في بيع المنتجات بالجملة في المغرب",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "الدار البيضاء",
+        "addressLocality": "الدار البيضاء",
+        "addressCountry": "MA"
+      },
+      "telephone": "+212 5XX-XXXXXX",
+      "email": "info@morocco-wholesale.com",
+      "currenciesAccepted": "MAD",
+      "paymentAccepted": "Cash, Credit Card, PayPal",
+      "priceRange": "300-10000 MAD"
+    }
+    </script>
+    
+    <!-- Tailwind CSS with RTL Support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F766E',     // teal-dark
+                        secondary: '#F59E0B',   // amber
+                        light: '#FFFFFF',       // white
+                        dark: '#0F172A',        // dark
+                        danger: '#DC2626',      // red
+                        success: '#10B981',     // green
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'Tajawal', 'sans-serif'],
+                        'latin': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts - Arabic & Latin -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Custom RTL Styles -->
+    <style>
+        [dir="rtl"] .rtl\:text-right { text-align: right !important; }
+        [dir="rtl"] .rtl\:text-left { text-align: left !important; }
+        [dir="rtl"] .rtl\:pl-4 { padding-left: 1rem !important; }
+        [dir="rtl"] .rtl\:pr-4 { padding-right: 1rem !important; }
+        [dir="rtl"] .rtl\:ml-2 { margin-left: 0.5rem !important; }
+        [dir="rtl"] .rtl\:mr-2 { margin-right: 0.5rem !important; }
+        
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .animate-fade-in { animation: fadeIn 0.6s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Minimum order alert styles */
+        .min-order-alert {
+            background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+        }
+        
+        /* Cart animation */
+        .cart-bounce {
+            animation: cartBounce 0.3s ease-in-out;
+        }
+        
+        @keyframes cartBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-dark font-arabic">
+    <!-- Language Switcher & Currency -->
+    <div class="bg-dark text-light py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+            <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                <span><i class="fas fa-phone"></i> +212 5XX-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@morocco-wholesale.com</span>
+            </div>
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <select id="languageSelect" class="bg-transparent text-light border border-gray-600 rounded px-2 py-1">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+                <span class="border-r border-gray-600 pr-3 rtl:border-r-0 rtl:border-l rtl:pr-0 rtl:pl-3">
+                    <i class="fas fa-coins text-secondary"></i> درهم مغربي (MAD)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-light shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="bg-primary text-light rounded-lg p-3 mr-3 rtl:mr-0 rtl:ml-3">
+                        <i class="fas fa-store text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-primary">متجر المغرب للجملة</h1>
+                        <p class="text-sm text-gray-600">Morocco Wholesale Store</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
+                    <a href="#" class="text-dark hover:text-primary transition-colors font-medium">الرئيسية</a>
+                    <a href="#products" class="text-dark hover:text-primary transition-colors font-medium">المنتجات</a>
+                    <a href="#categories" class="text-dark hover:text-primary transition-colors font-medium">الفئات</a>
+                    <a href="#contact" class="text-dark hover:text-primary transition-colors font-medium">اتصل بنا</a>
+                </nav>
+
+                <!-- User Actions -->
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <!-- Search -->
+                    <div class="hidden md:block">
+                        <div class="relative">
+                            <input type="text" placeholder="ابحث عن المنتجات..." 
+                                   class="border border-gray-300 rounded-lg px-4 py-2 pr-10 rtl:pr-4 rtl:pl-10 focus:outline-none focus:border-primary w-64">
+                            <i class="fas fa-search absolute right-3 rtl:right-auto rtl:left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <button id="cartBtn" class="relative bg-primary text-light px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="mr-2 rtl:mr-0 rtl:ml-2">السلة</span>
+                        <span id="cartCount" class="absolute -top-2 -right-2 rtl:right-auto rtl:-left-2 bg-danger text-light text-xs rounded-full w-6 h-6 flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <button id="loginBtn" class="text-dark hover:text-primary transition-colors">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <button class="md:hidden text-dark hover:text-primary">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Minimum Order Alert -->
+    <div class="min-order-alert py-3 text-center">
+        <div class="container mx-auto px-4">
+            <p class="text-dark font-medium">
+                <i class="fas fa-info-circle text-secondary mr-2 rtl:mr-0 rtl:ml-2"></i>
+                <span class="text-content-ar">الحد الأدنى للطلب بالجملة هو <strong>300 درهم مغربي</strong> - استفد من أفضل الأسعار!</span>
+                <span class="text-content-en hidden">Minimum wholesale order is <strong>300 MAD</strong> - Get the best prices!</span>
+                <span class="text-content-fr hidden">Commande minimale en gros est <strong>300 MAD</strong> - Obtenez les meilleurs prix!</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-light py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="animate-fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+                        <span class="text-content-ar">أفضل متجر للجملة في المغرب</span>
+                        <span class="text-content-en hidden">Best Wholesale Store in Morocco</span>
+                        <span class="text-content-fr hidden">Meilleur Magasin de Gros au Maroc</span>
+                    </h2>
+                    <p class="text-xl mb-6 opacity-90">
+                        <span class="text-content-ar">منتجات عالية الجودة بأسعار تنافسية مع خدمة توصيل سريعة في جميع أنحاء المغرب</span>
+                        <span class="text-content-en hidden">High-quality products at competitive prices with fast delivery across Morocco</span>
+                        <span class="text-content-fr hidden">Produits de haute qualité à des prix compétitifs avec livraison rapide dans tout le Maroc</span>
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-secondary text-dark px-8 py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors">
+                            <span class="text-content-ar">تصفح المنتجات</span>
+                            <span class="text-content-en hidden">Browse Products</span>
+                            <span class="text-content-fr hidden">Parcourir les Produits</span>
+                        </button>
+                        <button class="border-2 border-light text-light px-8 py-3 rounded-lg font-bold hover:bg-light hover:text-primary transition-colors">
+                            <span class="text-content-ar">اتصل بنا</span>
+                            <span class="text-content-en hidden">Contact Us</span>
+                            <span class="text-content-fr hidden">Nous Contacter</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center animate-fade-in">
+                    <div class="bg-light bg-opacity-20 rounded-2xl p-8 backdrop-blur-sm">
+                        <i class="fas fa-warehouse text-6xl mb-4 text-secondary"></i>
+                        <h3 class="text-2xl font-bold mb-2">
+                            <span class="text-content-ar">أكثر من 10,000 منتج</span>
+                            <span class="text-content-en hidden">Over 10,000 Products</span>
+                            <span class="text-content-fr hidden">Plus de 10,000 Produits</span>
+                        </h3>
+                        <p class="opacity-90">
+                            <span class="text-content-ar">متاح للشراء بالجملة</span>
+                            <span class="text-content-en hidden">Available for wholesale</span>
+                            <span class="text-content-fr hidden">Disponible en gros</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">
+                    <span class="text-content-ar">لماذا تختار متجرنا؟</span>
+                    <span class="text-content-en hidden">Why Choose Our Store?</span>
+                    <span class="text-content-fr hidden">Pourquoi Choisir Notre Magasin?</span>
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    <span class="text-content-ar">نقدم أفضل الخدمات والمنتجات للعملاء في جميع أنحاء المغرب</span>
+                    <span class="text-content-en hidden">We provide the best services and products for customers across Morocco</span>
+                    <span class="text-content-fr hidden">Nous offrons les meilleurs services et produits pour les clients à travers le Maroc</span>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center bg-light card-shadow rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-coins text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">
+                        <span class="text-content-ar">أسعار تنافسية</span>
+                        <span class="text-content-en hidden">Competitive Prices</span>
+                        <span class="text-content-fr hidden">Prix Compétitifs</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="text-content-ar">أفضل الأسعار في السوق مع خصومات خاصة للكميات الكبيرة</span>
+                        <span class="text-content-en hidden">Best market prices with special discounts for bulk quantities</span>
+                        <span class="text-content-fr hidden">Meilleurs prix du marché avec des remises spéciales pour les grandes quantités</span>
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center bg-light card-shadow rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="bg-secondary text-dark rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">
+                        <span class="text-content-ar">توصيل سريع</span>
+                        <span class="text-content-en hidden">Fast Delivery</span>
+                        <span class="text-content-fr hidden">Livraison Rapide</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="text-content-ar">توصيل مجاني للطلبات أكثر من 500 درهم في جميع المدن المغربية</span>
+                        <span class="text-content-en hidden">Free delivery for orders over 500 MAD in all Moroccan cities</span>
+                        <span class="text-content-fr hidden">Livraison gratuite pour les commandes de plus de 500 MAD dans toutes les villes marocaines</span>
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center bg-light card-shadow rounded-xl p-8 hover:shadow-lg transition-shadow">
+                    <div class="bg-success text-light rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-medal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-3">
+                        <span class="text-content-ar">جودة عالية</span>
+                        <span class="text-content-en hidden">High Quality</span>
+                        <span class="text-content-fr hidden">Haute Qualité</span>
+                    </h3>
+                    <p class="text-gray-600">
+                        <span class="text-content-ar">منتجات مضمونة الجودة مع إمكانية الإرجاع والاستبدال</span>
+                        <span class="text-content-en hidden">Quality guaranteed products with return and exchange options</span>
+                        <span class="text-content-fr hidden">Produits de qualité garantie avec options de retour et d'échange</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Preview -->
+    <section id="categories" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">
+                    <span class="text-content-ar">تصفح حسب الفئات</span>
+                    <span class="text-content-en hidden">Browse by Categories</span>
+                    <span class="text-content-fr hidden">Parcourir par Catégories</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold text-dark">
+                    <span class="text-content-ar">المنتجات المميزة</span>
+                    <span class="text-content-en hidden">Featured Products</span>
+                    <span class="text-content-fr hidden">Produits en Vedette</span>
+                </h2>
+                <button class="text-primary hover:text-opacity-80 font-medium">
+                    <span class="text-content-ar">عرض الكل <i class="fas fa-arrow-left mr-2 rtl:mr-0 rtl:ml-2"></i></span>
+                    <span class="text-content-en hidden">View All <i class="fas fa-arrow-right ml-2 rtl:ml-0 rtl:mr-2"></i></span>
+                    <span class="text-content-fr hidden">Voir Tout <i class="fas fa-arrow-right ml-2 rtl:ml-0 rtl:mr-2"></i></span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="bg-primary text-light py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">
+                <span class="text-content-ar">اشترك في نشرتنا الإخبارية</span>
+                <span class="text-content-en hidden">Subscribe to Our Newsletter</span>
+                <span class="text-content-fr hidden">Abonnez-vous à Notre Newsletter</span>
+            </h2>
+            <p class="text-xl mb-8 opacity-90">
+                <span class="text-content-ar">احصل على آخر العروض والمنتجات الجديدة</span>
+                <span class="text-content-en hidden">Get the latest offers and new products</span>
+                <span class="text-content-fr hidden">Obtenez les dernières offres et nouveaux produits</span>
+            </p>
+            <div class="max-w-md mx-auto flex gap-4">
+                <input type="email" placeholder="أدخل بريدك الإلكتروني" 
+                       class="flex-1 px-4 py-3 rounded-lg text-dark focus:outline-none">
+                <button class="bg-secondary text-dark px-6 py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors">
+                    <span class="text-content-ar">اشتراك</span>
+                    <span class="text-content-en hidden">Subscribe</span>
+                    <span class="text-content-fr hidden">S'abonner</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-secondary">
+                        <span class="text-content-ar">متجر المغرب للجملة</span>
+                        <span class="text-content-en hidden">Morocco Wholesale</span>
+                        <span class="text-content-fr hidden">Maroc En Gros</span>
+                    </h3>
+                    <p class="text-gray-300 mb-4">
+                        <span class="text-content-ar">متجرك الموثوق للحصول على أفضل المنتجات بأسعار الجملة في المغرب</span>
+                        <span class="text-content-en hidden">Your trusted store for the best wholesale products in Morocco</span>
+                        <span class="text-content-fr hidden">Votre magasin de confiance pour les meilleurs produits de gros au Maroc</span>
+                    </p>
+                    <div class="flex space-x-4 rtl:space-x-reverse">
+                        <a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold mb-4">
+                        <span class="text-content-ar">روابط سريعة</span>
+                        <span class="text-content-en hidden">Quick Links</span>
+                        <span class="text-content-fr hidden">Liens Rapides</span>
+                    </h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">من نحن</span>
+                            <span class="text-content-en hidden">About Us</span>
+                            <span class="text-content-fr hidden">À Propos</span>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">الشروط والأحكام</span>
+                            <span class="text-content-en hidden">Terms & Conditions</span>
+                            <span class="text-content-fr hidden">Conditions Générales</span>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">سياسة الخصوصية</span>
+                            <span class="text-content-en hidden">Privacy Policy</span>
+                            <span class="text-content-fr hidden">Politique de Confidentialité</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="font-bold mb-4">
+                        <span class="text-content-ar">خدمة العملاء</span>
+                        <span class="text-content-en hidden">Customer Service</span>
+                        <span class="text-content-fr hidden">Service Client</span>
+                    </h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">اتصل بنا</span>
+                            <span class="text-content-en hidden">Contact Us</span>
+                            <span class="text-content-fr hidden">Nous Contacter</span>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">الأسئلة الشائعة</span>
+                            <span class="text-content-en hidden">FAQ</span>
+                            <span class="text-content-fr hidden">FAQ</span>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-secondary transition-colors">
+                            <span class="text-content-ar">تتبع الطلب</span>
+                            <span class="text-content-en hidden">Track Order</span>
+                            <span class="text-content-fr hidden">Suivre Commande</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold mb-4">
+                        <span class="text-content-ar">معلومات الاتصال</span>
+                        <span class="text-content-en hidden">Contact Info</span>
+                        <span class="text-content-fr hidden">Info Contact</span>
+                    </h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-map-marker-alt mr-2 rtl:mr-0 rtl:ml-2"></i> الدار البيضاء، المغرب</p>
+                        <p><i class="fas fa-phone mr-2 rtl:mr-0 rtl:ml-2"></i> +212 5XX-XXXXXX</p>
+                        <p><i class="fas fa-envelope mr-2 rtl:mr-0 rtl:ml-2"></i> info@morocco-wholesale.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">
+                    <span class="text-content-ar">© 2024 متجر المغرب للجملة. جميع الحقوق محفوظة.</span>
+                    <span class="text-content-en hidden">© 2024 Morocco Wholesale Store. All rights reserved.</span>
+                    <span class="text-content-fr hidden">© 2024 Magasin de Gros Maroc. Tous droits réservés.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-light rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-dark">
+                            <span class="text-content-ar">سلة التسوق</span>
+                            <span class="text-content-en hidden">Shopping Cart</span>
+                            <span class="text-content-fr hidden">Panier</span>
+                        </h3>
+                        <button id="closeCartModal" class="text-gray-500 hover:text-dark">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="cartContent" class="p-6">
+                    <!-- Cart content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

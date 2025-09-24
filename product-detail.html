@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">تفاصيل المنتج - متجر المغرب للجملة</title>
+    <meta name="description" id="pageDescription" content="تفاصيل المنتج مع أفضل الأسعار بالجملة في المغرب">
+    
+    <!-- Tailwind CSS with RTL Support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F766E',
+                        secondary: '#F59E0B',
+                        light: '#FFFFFF',
+                        dark: '#0F172A',
+                        danger: '#DC2626',
+                        success: '#10B981',
+                    },
+                    fontFamily: {
+                        'arabic': ['Cairo', 'Tajawal', 'sans-serif'],
+                        'latin': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        
+        /* Image Gallery Styles */
+        .main-image {
+            transition: all 0.3s ease;
+            max-height: 500px;
+        }
+        
+        .thumbnail {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #0F766E;
+            opacity: 0.8;
+        }
+        
+        /* Quantity Input Styles */
+        .quantity-input {
+            -moz-appearance: textfield;
+        }
+        
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* Tabs Styles */
+        .tab-active {
+            background: #0F766E !important;
+            color: white !important;
+            border-bottom: 2px solid #0F766E;
+        }
+        
+        /* Reviews Stars */
+        .star-rating {
+            color: #F59E0B;
+        }
+        
+        /* Loading Animation */
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0F766E;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Zoom Effect */
+        .image-zoom {
+            cursor: zoom-in;
+        }
+        
+        .image-zoom:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-dark font-arabic">
+    <!-- Header (Same as other pages) -->
+    <div class="bg-dark text-light py-2">
+        <div class="container mx-auto px-4 flex justify-between items-center text-sm">
+            <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                <span><i class="fas fa-phone"></i> +212 5XX-XXXXXX</span>
+                <span><i class="fas fa-envelope"></i> info@morocco-wholesale.com</span>
+            </div>
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <select id="languageSelect" class="bg-transparent text-light border border-gray-600 rounded px-2 py-1">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+                <span class="border-r border-gray-600 pr-3 rtl:border-r-0 rtl:border-l rtl:pr-0 rtl:pl-3">
+                    <i class="fas fa-coins text-secondary"></i> درهم مغربي (MAD)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-light shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <div class="bg-primary text-light rounded-lg p-3 mr-3 rtl:mr-0 rtl:ml-3">
+                            <i class="fas fa-store text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-primary">متجر المغرب للجملة</h1>
+                            <p class="text-sm text-gray-600">Morocco Wholesale Store</p>
+                        </div>
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-6 rtl:space-x-reverse">
+                    <a href="index.html" class="text-dark hover:text-primary transition-colors font-medium">الرئيسية</a>
+                    <a href="products.html" class="text-dark hover:text-primary transition-colors font-medium">المنتجات</a>
+                    <a href="categories.html" class="text-dark hover:text-primary transition-colors font-medium">الفئات</a>
+                    <a href="contact.html" class="text-dark hover:text-primary transition-colors font-medium">اتصل بنا</a>
+                </nav>
+
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <button id="cartBtn" class="relative bg-primary text-light px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="mr-2 rtl:mr-0 rtl:ml-2">السلة</span>
+                        <span id="cartCount" class="absolute -top-2 -right-2 rtl:right-auto rtl:-left-2 bg-danger text-light text-xs rounded-full w-6 h-6 flex items-center justify-center">0</span>
+                    </button>
+
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <button id="loginBtn" class="text-dark hover:text-primary transition-colors">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <button class="md:hidden text-dark hover:text-primary" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light border-b">
+        <div class="container mx-auto px-4 py-3">
+            <nav class="text-sm" id="breadcrumb">
+                <ol class="flex items-center space-x-2 rtl:space-x-reverse">
+                    <li><a href="index.html" class="text-primary hover:text-opacity-80">الرئيسية</a></li>
+                    <li><i class="fas fa-chevron-left rtl:fas fa-chevron-right text-gray-400 text-xs"></i></li>
+                    <li><a href="products.html" class="text-primary hover:text-opacity-80">المنتجات</a></li>
+                    <li><i class="fas fa-chevron-left rtl:fas fa-chevron-right text-gray-400 text-xs"></i></li>
+                    <li class="text-gray-600" id="productNameBreadcrumb">جاري التحميل...</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="flex items-center justify-center py-20">
+        <div class="text-center">
+            <div class="loading-spinner"></div>
+            <p class="text-gray-600 mt-4">
+                <span class="text-content-ar">جاري تحميل تفاصيل المنتج...</span>
+                <span class="text-content-en hidden">Loading product details...</span>
+                <span class="text-content-fr hidden">Chargement des détails du produit...</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Product Detail Content -->
+    <div id="productContent" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid lg:grid-cols-2 gap-12 mb-12">
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <!-- Main Image -->
+                    <div class="bg-light rounded-xl card-shadow overflow-hidden">
+                        <img id="mainImage" src="" alt="" 
+                             class="w-full main-image object-cover image-zoom transition-transform duration-300">
+                    </div>
+                    
+                    <!-- Thumbnail Images -->
+                    <div class="flex gap-2 overflow-x-auto pb-2" id="thumbnailsContainer">
+                        <!-- Thumbnails will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="space-y-6">
+                    <!-- Product Title and Basic Info -->
+                    <div>
+                        <h1 id="productName" class="text-3xl font-bold text-dark mb-3">
+                            <!-- Product name will be loaded -->
+                        </h1>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span id="productSku" class="text-gray-600 text-sm">
+                                <!-- SKU will be loaded -->
+                            </span>
+                            <div class="flex items-center">
+                                <div class="star-rating mr-2 rtl:mr-0 rtl:ml-2" id="productRating">
+                                    <!-- Star rating will be generated -->
+                                </div>
+                                <span class="text-sm text-gray-600" id="ratingsCount">(0 تقييم)</span>
+                            </div>
+                        </div>
+                        <p id="productShortDescription" class="text-gray-700 text-lg mb-4">
+                            <!-- Short description will be loaded -->
+                        </p>
+                    </div>
+
+                    <!-- Pricing -->
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm text-gray-600">
+                                <span class="text-content-ar">سعر الجملة</span>
+                                <span class="text-content-en hidden">Wholesale Price</span>
+                                <span class="text-content-fr hidden">Prix de Gros</span>
+                            </span>
+                            <div id="discountBadge" class="hidden bg-danger text-light px-2 py-1 rounded text-sm font-bold">
+                                <!-- Discount badge -->
+                            </div>
+                        </div>
+                        <div class="flex items-baseline gap-4">
+                            <span id="wholesalePrice" class="text-3xl font-bold text-primary">
+                                <!-- Wholesale price will be loaded -->
+                            </span>
+                            <span id="comparePrice" class="text-lg text-gray-500 line-through hidden">
+                                <!-- Compare price will be loaded -->
+                            </span>
+                        </div>
+                        <div class="text-sm text-gray-600 mt-2">
+                            <span class="text-content-ar">الحد الأدنى للطلب: <span id="minOrderQty" class="font-medium">1</span> قطعة</span>
+                            <span class="text-content-en hidden">Minimum Order: <span id="minOrderQtyEn" class="font-medium">1</span> pieces</span>
+                            <span class="text-content-fr hidden">Commande Minimum: <span id="minOrderQtyFr" class="font-medium">1</span> pièces</span>
+                        </div>
+                    </div>
+
+                    <!-- Stock Status -->
+                    <div class="flex items-center gap-4 py-3 border-y border-gray-200">
+                        <div class="flex items-center">
+                            <i class="fas fa-box text-primary mr-2 rtl:mr-0 rtl:ml-2"></i>
+                            <span class="text-gray-600">
+                                <span class="text-content-ar">المخزون: </span>
+                                <span class="text-content-en hidden">Stock: </span>
+                                <span class="text-content-fr hidden">Stock: </span>
+                            </span>
+                            <span id="stockQuantity" class="font-medium text-dark mr-1 rtl:mr-0 rtl:ml-1">0</span>
+                            <span class="text-gray-600">
+                                <span class="text-content-ar">قطعة</span>
+                                <span class="text-content-en hidden">pieces</span>
+                                <span class="text-content-fr hidden">pièces</span>
+                            </span>
+                        </div>
+                        <div id="stockStatus" class="flex items-center">
+                            <!-- Stock status indicator will be generated -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector and Add to Cart -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <label class="text-gray-700 font-medium">
+                                <span class="text-content-ar">الكمية:</span>
+                                <span class="text-content-en hidden">Quantity:</span>
+                                <span class="text-content-fr hidden">Quantité:</span>
+                            </label>
+                            <div class="flex items-center border border-gray-300 rounded-lg">
+                                <button id="decreaseQty" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-r-lg rtl:rounded-r-none rtl:rounded-l-lg">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="quantity" value="1" min="1" 
+                                       class="w-20 py-2 text-center border-0 focus:outline-none quantity-input">
+                                <button id="increaseQty" class="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-l-lg rtl:rounded-l-none rtl:rounded-r-lg">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="totalPrice" class="text-lg font-medium text-gray-700">
+                            <!-- Total price will be calculated -->
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button id="addToCartBtn" class="flex-1 bg-primary text-light py-3 px-6 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-colors">
+                                <i class="fas fa-cart-plus mr-2 rtl:mr-0 rtl:ml-2"></i>
+                                <span class="text-content-ar">أضف إلى السلة</span>
+                                <span class="text-content-en hidden">Add to Cart</span>
+                                <span class="text-content-fr hidden">Ajouter au Panier</span>
+                            </button>
+                            <button id="buyNowBtn" class="bg-secondary text-dark py-3 px-6 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-colors">
+                                <span class="text-content-ar">اشتر الآن</span>
+                                <span class="text-content-en hidden">Buy Now</span>
+                                <span class="text-content-fr hidden">Acheter Maintenant</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="bg-light rounded-lg p-4 space-y-3" id="productFeatures">
+                        <!-- Features will be loaded -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details Tabs -->
+            <div class="bg-light rounded-xl card-shadow p-6 mb-8">
+                <!-- Tab Navigation -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button class="tab-button tab-active px-6 py-3 font-medium transition-colors" data-tab="description">
+                        <span class="text-content-ar">الوصف</span>
+                        <span class="text-content-en hidden">Description</span>
+                        <span class="text-content-fr hidden">Description</span>
+                    </button>
+                    <button class="tab-button px-6 py-3 font-medium transition-colors text-gray-600 hover:text-primary" data-tab="specifications">
+                        <span class="text-content-ar">المواصفات</span>
+                        <span class="text-content-en hidden">Specifications</span>
+                        <span class="text-content-fr hidden">Spécifications</span>
+                    </button>
+                    <button class="tab-button px-6 py-3 font-medium transition-colors text-gray-600 hover:text-primary" data-tab="shipping">
+                        <span class="text-content-ar">الشحن والإرجاع</span>
+                        <span class="text-content-en hidden">Shipping & Returns</span>
+                        <span class="text-content-fr hidden">Expédition & Retours</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="tab-content">
+                    <!-- Description Tab -->
+                    <div id="tab-description" class="tab-panel">
+                        <div id="productDescription" class="prose prose-lg max-w-none text-gray-700">
+                            <!-- Product description will be loaded -->
+                        </div>
+                    </div>
+
+                    <!-- Specifications Tab -->
+                    <div id="tab-specifications" class="tab-panel hidden">
+                        <div id="productSpecifications" class="grid md:grid-cols-2 gap-4">
+                            <!-- Specifications will be loaded -->
+                        </div>
+                    </div>
+
+                    <!-- Shipping Tab -->
+                    <div id="tab-shipping" class="tab-panel hidden">
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-shipping-fast text-primary mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark mb-1">
+                                        <span class="text-content-ar">الشحن السريع</span>
+                                        <span class="text-content-en hidden">Fast Shipping</span>
+                                        <span class="text-content-fr hidden">Expédition Rapide</span>
+                                    </h4>
+                                    <p class="text-gray-600">
+                                        <span class="text-content-ar">توصيل مجاني للطلبات أكثر من 500 درهم. توصيل خلال 2-3 أيام عمل في جميع المدن المغربية.</span>
+                                        <span class="text-content-en hidden">Free delivery for orders over 500 MAD. Delivery within 2-3 business days in all Moroccan cities.</span>
+                                        <span class="text-content-fr hidden">Livraison gratuite pour les commandes de plus de 500 MAD. Livraison sous 2-3 jours ouvrables dans toutes les villes marocaines.</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-undo text-primary mt-1"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark mb-1">
+                                        <span class="text-content-ar">الإرجاع والاستبدال</span>
+                                        <span class="text-content-en hidden">Returns & Exchanges</span>
+                                        <span class="text-content-fr hidden">Retours & Échanges</span>
+                                    </h4>
+                                    <p class="text-gray-600">
+                                        <span class="text-content-ar">يمكنك إرجاع أو استبدال المنتج خلال 14 يوم من تاريخ الاستلام بشرط أن يكون في حالته الأصلية.</span>
+                                        <span class="text-content-en hidden">You can return or exchange the product within 14 days of receipt provided it's in original condition.</span>
+                                        <span class="text-content-fr hidden">Vous pouvez retourner ou échanger le produit dans les 14 jours suivant la réception à condition qu'il soit dans son état d'origine.</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <div id="relatedProductsSection" class="hidden bg-light py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-dark mb-8 text-center">
+                <span class="text-content-ar">منتجات مشابهة</span>
+                <span class="text-content-en hidden">Related Products</span>
+                <span class="text-content-fr hidden">Produits Similaires</span>
+            </h2>
+            <div id="relatedProducts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Related products will be loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal (Same as other pages) -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-light rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-2xl font-bold text-dark">
+                            <span class="text-content-ar">سلة التسوق</span>
+                            <span class="text-content-en hidden">Shopping Cart</span>
+                            <span class="text-content-fr hidden">Panier</span>
+                        </h3>
+                        <button id="closeCartModal" class="text-gray-500 hover:text-dark">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="cartContent" class="p-6">
+                    <!-- Cart content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

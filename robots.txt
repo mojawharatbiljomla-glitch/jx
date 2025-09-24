@@ -1,0 +1,52 @@
+# Morocco Wholesale Store - Robots.txt
+# متجر المغرب للجملة
+
+User-agent: *
+Allow: /
+
+# الصفحات المسموحة
+Allow: /index.html
+Allow: /products.html
+Allow: /product-detail.html
+Allow: /auth.html
+Allow: /checkout.html
+
+# ملفات CSS و JavaScript
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /assets/
+
+# الصفحات المحظورة
+Disallow: /admin-dashboard.html
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$
+Disallow: /api/
+Disallow: /tables/
+
+# ملفات خاصة
+Disallow: /.env
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /package*.json
+Disallow: /.gitignore
+
+# خريطة الموقع
+Sitemap: https://morocco-wholesale.com/sitemap.xml
+
+# معدل الزحف (اختياري)
+Crawl-delay: 1
+
+# بوتات البحث المحددة
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
